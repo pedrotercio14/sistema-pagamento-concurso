@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Pagamento - Concurso Unificado 2025</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- TELA DE LOGIN/SELEÇÃO -->
+        <div id="loginScreen" class="screen active">
+            <div class="login-container">
+                <div class="card login-card">
+                    <h2>Sistema de Pagamento<br>Concurso Unificado 2025</h2>
+                    
+                    <div class="mode-selector">
+                        <div class="mode-btn active" onclick="selectMode('admin')">
+                            <h3>👨‍💼 Administrador</h3>
+                            <p>Gerenciar pagamentos</p>
+                        </div>
+                        <div class="mode-btn" onclick="selectMode('colaborador')">
+                            <h3>👤 Colaborador</h3>
+                            <p>Cadastro inicial</p>
+                        </div>
+                    </div>
+
+                    <div id="adminLoginForm">
+                        <div class="form-group">
+                            <label>Usuário</label>
+                            <input type="text" id="adminUser" value="">
+                        </div>
+                        <div class="form-group">
+                            <label>Senha</label>
+                            <input type="password" id="adminPassword">
+                        </div>
+                        <button class="btn" onclick="fazerLogin()">Entrar como Administrador</button>
+                        <p style="margin-top: 15px; color: #666; font-size: 14px;">
+                        </p>
+                    </div>
+
+                    <div id="colaboradorLoginForm" style="display: none;">
+                        <button class="btn" onclick="irParaCadastro()">Fazer Cadastro Inicial</button>
+                        <p style="margin-top: 15px; color: #666; font-size: 14px;">
+                            Preencha seus dados para o coordenador aprovar
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TELA DE CADASTRO DO COLABORADOR -->
+        <div id="cadastroScreen" class="screen">
+            <div class="cadastro-container">
+                <div class="card">
+                    <h2 style="color: #667eea; margin-bottom: 10px;">Cadastro de Colaborador</h2>
+                    <p class="subtitle" style="margin-bottom: 30px;">Preencha seus dados abaixo. O coordenador irá aprovar e definir seu valor.</p>
+                    
+                    <form id="formAutoCadastro">
+                        <div class="form-group">
+                            <label>Nome Completo *</label>
+                            <input type="text" id="nomeAuto" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>CPF *</label>
+                            <input type="text" id="cpfAuto" placeholder="000.000.000-00" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Função *</label>
+                            <select id="funcaoAuto" required>
+                                <option value="">Selecione sua função...</option>
+                                <option value="APOIO">APOIO</option>
+                                <option value="ASSISTENTE DE LOCAL">ASSISTENTE DE LOCAL</option>
+                                <option value="FISCAL DE BANHEIRO">FISCAL DE BANHEIRO</option>
+                                <option value="FISCAL DE SALA">FISCAL DE SALA</option>
+                                <option value="FISCAL DE SALA TEMPO ADICIONAL">FISCAL DE SALA TEMPO ADICIONAL</option>
+                                <option value="FISCAL VOLANTE">FISCAL VOLANTE</option>
+                                <option value="FISCAL VOLANTE (SALA DE AMAMENTAÇÃO)">FISCAL VOLANTE (SALA DE AMAMENTAÇÃO)</option>
+                                <option value="PORTEIRO">PORTEIRO</option>
+                                <option value="PROFISSIONAL DE SAÚDE">PROFISSIONAL DE SAÚDE</option>
+                                <option value="REPRESENTANTE DE ESCOLA">REPRESENTANTE DE ESCOLA</option>
+                                <option value="SEGURANÇA">SEGURANÇA</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Chave PIX *</label>
+                            <input type="text" id="pixAuto" placeholder="CPF, e-mail, telefone ou chave aleatória" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Tipo de Chave PIX *</label>
+                            <select id="tipoPixAuto" required>
+                                <option value="">Selecione...</option>
+                                <option value="CPF">CPF</option>
+                                <option value="E-mail">E-mail</option>
+                                <option value="Telefone">Telefone</option>
+                                <option value="Aleatória">Chave Aleatória</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>WhatsApp *</label>
+                            <input type="tel" id="whatsappAuto" placeholder="(00) 00000-0000" required>
+                        </div>
+                        
+                        <button type="submit" class="btn">Enviar Cadastro</button>
+                        <button type="button" class="btn btn-secondary" onclick="voltarLogin()">Voltar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- TELA ADMINISTRATIVA -->
+        <div id="adminScreen" class="screen">
+            <header>
+                <div class="header-content">
+                    <h1>Sistema de Controle de Pagamento</h1>
+                    <p class="subtitle">Concurso Unificado 2025 - Gestão de Colaboradores</p>
+                </div>
+                <div class="user-info">
+                    <span id="adminName">Administrador</span>
+                    <button class="btn btn-logout" onclick="fazerLogout()">Sair</button>
+                </div>
+            </header>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showTab('dashboard')">Dashboard</button>
+                <button class="tab-btn" onclick="showTab('pendentes')">Cadastros Pendentes</button>
+                <button class="tab-btn" onclick="showTab('colaboradores')">Colaboradores</button>
+                <button class="tab-btn" onclick="showTab('pagamentos')">Pagamentos</button>
+                <button class="tab-btn" onclick="showTab('relatorio')">Relatório</button>
+            </div>
+
+            <div id="dashboard" class="tab-content active">
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-label">Cadastros Pendentes</div>
+                        <div class="stat-value" id="totalPendentes">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Colaboradores Ativos</div>
+                        <div class="stat-value" id="totalColaboradores">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">A Pagar</div>
+                        <div class="stat-value" id="pagamentosPendentes">R$ 0,00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Total Pago</div>
+                        <div class="stat-value" id="pagamentosRealizados">R$ 0,00</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 style="margin-bottom: 20px; color: #667eea;">Resumo Rápido</h2>
+                    <div id="resumoDashboard"></div>
+                </div>
+            </div>
+
+            <div id="pendentes" class="tab-content">
+                <div class="card">
+                    <h2 style="margin-bottom: 20px; color: #667eea;">Cadastros Aguardando Aprovação</h2>
+                    <div class="info-box">
+                        <strong>ℹ️ Instruções:</strong> Revise os dados dos colaboradores e defina o valor por dia de trabalho antes de aprovar.
+                    </div>
+                    <div id="listaPendentes"></div>
+                </div>
+            </div>
+
+            <div id="colaboradores" class="tab-content">
+                <div class="card">
+                    <h2 style="margin-bottom: 20px; color: #667eea;">Colaboradores Aprovados</h2>
+                    <div id="listaColaboradores"></div>
+                </div>
+            </div>
+
+            <div id="pagamentos" class="tab-content">
+                <div class="card">
+                    <h2 style="margin-bottom: 20px; color: #667eea;">Registrar Dias Trabalhados</h2>
+                    <form id="formPagamento">
+                        <div class="form-group">
+                            <label>Colaborador</label>
+                            <select id="colaboradorPagamento" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Data do Trabalho</label>
+                            <input type="date" id="dataPagamento" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Dias Trabalhados</label>
+                            <input type="number" id="diasTrabalhados" min="0.5" step="0.5" value="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Observações</label>
+                            <textarea id="observacoes" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Registrar Pagamento</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2 style="margin-bottom: 20px; color: #667eea;">Pagamentos Registrados</h2>
+                    <div id="listaPagamentos"></div>
+                </div>
+            </div>
+
+            <div id="relatorio" class="tab-content">
+                <div class="card">
+                    <h2 style="margin-bottom: 20px; color: #667eea;">Relatório Detalhado</h2>
+                    <div id="relatorioDetalhado"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- MODAL DE EDIÇÃO DE COLABORADOR -->
+        <div id="modalEditarColaborador" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Editar Colaborador</h2>
+                    <span class="close" onclick="fecharModalEditar()">&times;</span>
+                </div>
+                <form id="formEditarColaborador">
+                    <input type="hidden" id="editColaboradorId">
+                    
+                    <div class="form-group">
+                        <label>Nome Completo *</label>
+                        <input type="text" id="editNome" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>CPF *</label>
+                        <input type="text" id="editCPF" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Função *</label>
+                        <select id="editFuncao" required>
+                            <option value="">Selecione...</option>
+                            <option value="APOIO">APOIO</option>
+                            <option value="ASSISTENTE DE LOCAL">ASSISTENTE DE LOCAL</option>
+                            <option value="FISCAL DE BANHEIRO">FISCAL DE BANHEIRO</option>
+                            <option value="FISCAL DE SALA">FISCAL DE SALA</option>
+                            <option value="FISCAL DE SALA TEMPO ADICIONAL">FISCAL DE SALA TEMPO ADICIONAL</option>
+                            <option value="FISCAL VOLANTE">FISCAL VOLANTE</option>
+                            <option value="FISCAL VOLANTE (SALA DE AMAMENTAÇÃO)">FISCAL VOLANTE (SALA DE AMAMENTAÇÃO)</option>
+                            <option value="PORTEIRO">PORTEIRO</option>
+                            <option value="PROFISSIONAL DE SAÚDE">PROFISSIONAL DE SAÚDE</option>
+                            <option value="REPRESENTANTE DE ESCOLA">REPRESENTANTE DE ESCOLA</option>
+                            <option value="SEGURANÇA">SEGURANÇA</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Chave PIX *</label>
+                        <input type="text" id="editPix" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tipo de Chave PIX *</label>
+                        <select id="editTipoPix" required>
+                            <option value="">Selecione...</option>
+                            <option value="CPF">CPF</option>
+                            <option value="E-mail">E-mail</option>
+                            <option value="Telefone">Telefone</option>
+                            <option value="Aleatória">Chave Aleatória</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>WhatsApp *</label>
+                        <input type="tel" id="editWhatsapp" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Valor por Dia (R$) *</label>
+                        <input type="number" id="editValorDia" step="0.01" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="editAtivo" required>
+                            <option value="true">Ativo</option>
+                            <option value="false">Inativo</option>
+                        </select>
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px;">
+                        <button type="submit" class="btn">Salvar Alterações</button>
+                        <button type="button" class="btn btn-secondary" onclick="fecharModalEditar()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
